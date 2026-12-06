@@ -20,8 +20,5 @@
       "src/mulle-c23-eval.h",
       "src/mulle-c23-feature.h",
       "src/reflect/_mulle-c11-versioncheck.h"
-   ],
-   "dependencies" : {
-      "mulle-c/mulle-c11": "*"
-   }
+   ]
 }
