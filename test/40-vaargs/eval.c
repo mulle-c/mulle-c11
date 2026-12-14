@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 #include <mulle-c11/mulle-c11.h>
 #include <mulle-c11/mulle-c11-eval.h>
 
@@ -26,14 +24,17 @@
 
 int   main( void)
 {
-   MULLE_C_EVAL( LOOP( printf( "a"); ));
-   printf( "\n");
-   MULLE_C_EVAL( LOOP( printf( "a"); , printf( "b"); ));
-   printf( "\n");
-   MULLE_C_EVAL( LOOP( printf( "a"); , printf( "b");, printf( "c"); ));
-   printf( "\n");
+   int   count;
 
-   return( 0);
+   // The output differs with and without __VA_OPT__, so it cannot be compared
+   // against a .stdout file. Count the expansions and verify with the status.
+   count = 0;
+
+   MULLE_C_EVAL( LOOP( count = count + 1; ));
+   MULLE_C_EVAL( LOOP( count = count + 1; , count = count + 1; ));
+   MULLE_C_EVAL( LOOP( count = count + 1; , count = count + 1; , count = count + 1; ));
+
+   return( count == 6 ? 0 : 1);
 }
 
 #else

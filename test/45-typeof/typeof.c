@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 #include <mulle-c11/mulle-c11.h>
 
 //
@@ -25,8 +23,7 @@ int   main( void)
    MULLE_C_ASSERT( sizeof( MULLE_C_TYPE_OF( x)) == sizeof( int), "typeof int");
    MULLE_C_ASSERT( sizeof( MULLE_C_TYPE_OF( pointer)) == sizeof( int *), "typeof pointer");
 
-   printf( "value = %d\n", *pointer);
-   return( (value == 1848 && y == 0) ? 0 : 1);
+   return( (value == 1848 && *pointer == 1848 && y == 0) ? 0 : 1);
 }
 
 #else

@@ -20,7 +20,6 @@ Here's a breakdown of how the MULLE_C_FOR_EACH_WITH_COMMA_SEPARATOR macro works:
 Here's an example of how you might use the MULLE_C_FOR_EACH_WITH_COMMA_SEPARATOR macro:
 */
 
-#include <stdio.h>
 #include <mulle-c11/mulle-c11.h>
 #include <mulle-c11/mulle-c11-eval.h>
 
@@ -37,10 +36,6 @@ Here's an example of how you might use the MULLE_C_FOR_EACH_WITH_COMMA_SEPARATOR
 int main() {
   int result[] = { MULLE_C_EVAL( MULLE_C_FOR_EACH_WITH_COMMA_SEPARATOR(WRAPPED_SQUARE, 1, 2, 3, 4) ) };
 
-  for (size_t i = 0; i < sizeof(result) / sizeof(result[0]); ++i) {
-    printf("result[%zu] = %d\n", i, result[i]);
-  }
-
   return (result[0] == 1 && result[1] == 4 && result[2] == 9 && result[3] == 16) ? 0 : 1;
 }
 
@@ -55,13 +50,10 @@ int   main( void)
 
 
 /*
-In this example, the MULLE_C_FOR_EACH_WITH_COMMA_SEPARATOR macro is used to apply the SQUARE macro to a list of numbers (1, 2, 3, 4). The results are separated by commas and stored in an array. When compiled and executed, the output will be:
+In this example, the MULLE_C_FOR_EACH_WITH_COMMA_SEPARATOR macro is used to apply the SQUARE macro to a list of numbers (1, 2, 3, 4). The results are separated by commas and stored in an array, which should then contain:
 
 ```
-result[0] = 1
-result[1] = 4
-result[2] = 9
-result[3] = 16
+1, 4, 9, 16
 ```
 
 As you can see, the MULLE_C_FOR_EACH_WITH_COMMA_SEPARATOR macro provides a convenient way to perform operations on multiple items and separate the results with commas, making it a useful tool in the Mulle C11 library.

@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <string.h>
 
 #include <mulle-c11/mulle-c11.h>
@@ -45,7 +44,6 @@ int   main( void)
                                                           "VfL Bochum",
                                                           1848LL));
 
-   printf( "identifier = %s\n", identifier);
    return( strcmp( identifier, "viii") == 0 ? 0 : 1);
 }
 

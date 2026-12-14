@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <string.h>
 
 #include <mulle-c11/mulle-c11.h>
@@ -37,10 +36,6 @@ int   main( void)
                                                    1848LL)
                      ) 
        };
-
-   printf( "a.v = %g\n", a.v);
-   printf( "a.vi = \"%s\"\n", a.vi);
-   printf( "a.vii = %lldLL\n", a.vii);
 
    return( a.v == 1.0f
            && strcmp( a.vi, "VfL Bochum") == 0
