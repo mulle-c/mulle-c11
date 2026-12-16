@@ -1,3 +1,7 @@
+### 4.9.2
+
+Various small improvements
+
 ### 4.9.1
 
 Various small improvements
