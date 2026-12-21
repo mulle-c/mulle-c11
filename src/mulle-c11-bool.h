@@ -82,10 +82,20 @@ static inline char   *_MulleBoolUTF8String( enum _MulleBool result)
 # ifdef _DEF_WINBOOL_
 #  error "you need to include <mulle-c11/mulle-c11-bool.h> before <windows.h> (specifically before <minwindef.h>"
 # endif
-# define _NO_BOOL_TYPEDEF  // possibly only MINGW
-#endif
-
+# if defined( _MSC_VER)
+/*
+ * The MSVC SDK minwindef.h does not honor _NO_BOOL_TYPEDEF and always
+ * typedefs BOOL as int. Match that here (repeating the same typedef in
+ * minwindef.h is harmless), so BOOL is usable before <windows.h> too.
+ */
+typedef int               BOOL;
+# else
+#  define _NO_BOOL_TYPEDEF  // possibly only MINGW
 typedef enum _MulleBool   BOOL;
+# endif
+#else
+typedef enum _MulleBool   BOOL;
+#endif
 
 // i forgot why this was needed or desirable
 //#ifdef __has_include
